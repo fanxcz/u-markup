@@ -124,3 +124,27 @@ python -m unittest -v
 ## License
 
 MIT © 2026 fanxcz. See [LICENSE](LICENSE).
+
+## Fanxcz toolchain integration
+
+U owns declarative UI; [N++](https://github.com/fanxcz/npp) owns application logic; [EasyASM](https://github.com/fanxcz/easyasm) is an optional Linux x86-64 backend for N++; [Pult](https://github.com/fanxcz/pultesp32s3) is the first hardware integration target.
+
+### Proposed integration contract (not implemented)
+
+- Keep the existing u-ast version 1 readable. Introduce a new schema version for incompatible changes.
+- A host adapter supplies named state values and explicitly registered actions. Renderers must not execute arbitrary source strings or evaluate expressions as JavaScript.
+- Validate action names, payload types and state updates at the host boundary.
+- Keep Pult's existing panel JSON and HID protocol intact; translate validated U panels through an adapter. Preview must never send hardware commands.
+- Studio should invoke the U compiler and display diagnostics with source line numbers before rendering.
+- EasyASM remains optional and is never used to generate Xtensa ESP32-S3 firmware.
+- Preserve independent builds and pin tested dependency versions rather than tracking main across repositories.
+
+### Acceptance gates
+
+1. Parser and runtime agree on versioned fixtures and reject malformed input.
+2. A counter demo proves state updates and registered actions through an N++ host.
+3. Studio opens, checks and previews a .u file.
+4. Pult preview maps a U panel to the same packets as its existing panel model; physical hardware testing is reported separately.
+5. Existing tests pass on each supported platform before publishing a release.
+
+No integration is claimed complete until its corresponding tests pass.

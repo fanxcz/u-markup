@@ -3,18 +3,8 @@
   'use strict';
 
   const palettes = Object.freeze({
-    'dark-glass': {
-      bg: '#090b10', text: '#edf2ff', muted: '#9aa8c2',
-      border: 'rgba(255,255,255,.13)', card: 'rgba(255,255,255,.055)',
-      glow: 'rgba(103,91,255,.22)', accent: '#a18cff', secondary: '#58d8ed',
-      gradient: 'linear-gradient(115deg,#8667ff,#28c7e9)'
-    },
-    'cyber-neon': {
-      bg: '#080915', text: '#f6f1ff', muted: '#b3abc9',
-      border: 'rgba(245,80,209,.27)', card: 'rgba(50,22,82,.25)',
-      glow: 'rgba(238,49,224,.24)', accent: '#ff58d6', secondary: '#5fffe5',
-      gradient: 'linear-gradient(115deg,#ff4fc9,#855cff,#44ffe5)'
-    }
+    'dark-glass': { bg:'#111111', text:'#f5f5f5', muted:'#b0b0b0', border:'#383838', card:'#191919', glow:'transparent', accent:'#eeeeee', secondary:'#cccccc', gradient:'#f5f5f5', buttonText:'#111111' },
+    'cyber-neon': { bg:'#ffffff', text:'#171717', muted:'#555555', border:'#d6d6d6', card:'#f5f5f5', glow:'transparent', accent:'#222222', secondary:'#444444', gradient:'#171717', buttonText:'#ffffff' }
   });
 
   const el = (tag, style = {}, text = null) => {
@@ -52,9 +42,7 @@
 
   function applyTheme(view, name) {
     const p = palettes[name] || palettes['dark-glass'];
-    const background = 'radial-gradient(ellipse at 18% 0%, ' + p.glow +
-      ' 0%, transparent 52%), radial-gradient(ellipse at 88% 40%, ' + p.glow +
-      ' 0%, transparent 45%), ' + p.bg;
+    const background = p.bg;
     Object.assign(document.body.style, {
       margin: '0', minHeight: '100vh', background, color: p.text,
       fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif',
@@ -76,14 +64,14 @@
     const root = el('main', { maxWidth: '1160px', margin: '0 auto', padding: '28px clamp(18px, 5vw, 72px) 72px' });
     root.setAttribute('aria-label', document.title);
     const toolbar = el('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '48px', gap: '14px' });
-    const logo = el('div', { fontSize: '22px', fontWeight: '900', letterSpacing: '-1px' }, 'U / MARKUP');
+    const logo = el('div', { fontSize: '22px', fontWeight: '900', letterSpacing: '-1px' }, '∪  U MARKUP');
     const switcher = el('button', {
-      cursor: 'pointer', padding: '10px 16px', borderRadius: '999px', fontWeight: '650',
+      cursor: 'pointer', padding: '10px 16px', borderRadius: '4px', fontWeight: '650',
       border: '1px solid ' + view.palette.border, background: view.palette.card,
       color: view.palette.text, backdropFilter: 'blur(12px)', transition: 'transform .2s ease'
-    }, '◐ Switch theme');
+    }, '◐ Light / Dark');
     switcher.type = 'button';
-    switcher.setAttribute('aria-label', 'Switch between dark glass and cyber neon themes');
+    switcher.setAttribute('aria-label', 'Switch between light and dark themes');
     addHover(switcher, { transform: 'translateY(0)' }, { transform: 'translateY(-3px)' });
     switcher.addEventListener('click', () => {
       view.theme = view.theme === 'dark-glass' ? 'cyber-neon' : 'dark-glass';
@@ -105,15 +93,15 @@
     if (!node || typeof node.type !== 'string') throw new Error('Malformed U AST node');
     const p = view.palette;
     const cardStyle = {
-      borderRadius: '24px', padding: '28px', background: p.card,
+      borderRadius: '8px', padding: '28px', background: p.card,
       border: '1px solid ' + p.border, backdropFilter: 'blur(12px)',
-      boxShadow: '0 20px 70px rgba(0,0,0,.17)', minWidth: '0',
+      boxShadow: 'none', minWidth: '0',
       transition: 'transform .22s ease, box-shadow .22s ease'
     };
     let item;
     switch (node.type) {
       case 'hero':
-        item = el('header', { textAlign: 'center', padding: '70px 0 90px', maxWidth: '850px', margin: 'auto' });
+        item = el('header', { textAlign: 'left', padding: '32px 0 40px', maxWidth: '850px' });
         break;
       case 'section':
         item = el('section', { padding: '42px 0' });
@@ -131,7 +119,7 @@
         addHover(item, { transform: 'translateY(0)' }, { transform: 'translateY(-5px)' });
         break;
       case 'row':
-        item = el('div', { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '14px', margin: '26px 0' });
+        item = el('div', { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-start', gap: '14px', margin: '26px 0' });
         break;
       case 'footer':
         item = el('footer', { textAlign: 'center', color: p.muted, padding: '46px 0 10px', marginTop: '50px', borderTop: '1px solid ' + p.border });
@@ -147,10 +135,10 @@
         const hasLink = typeof node.href === 'string';
         item = el(hasLink ? 'a' : 'button', {
           display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          padding: '13px 22px', borderRadius: '13px', textDecoration: 'none',
+          padding: '13px 22px', borderRadius: '6px', textDecoration: 'none',
           font: '700 15px/1.3 Inter, system-ui, sans-serif', cursor: 'pointer',
           border: node.variant === 'glass' ? '1px solid ' + p.border : '1px solid transparent',
-          color: node.variant === 'glass' ? p.text : '#fff',
+          color: node.variant === 'glass' ? p.text : p.buttonText,
           background: node.variant === 'glass' ? p.card : p.gradient,
           boxShadow: node.variant === 'glass' ? 'none' : '0 14px 36px ' + p.glow,
           transition: 'transform .2s ease, filter .2s ease'
@@ -169,11 +157,11 @@
       }
       case 'heading': {
         const level = Math.max(1, Math.min(3, node.level || 2));
-        const size = ['clamp(2.8rem, 8vw, 5.6rem)', 'clamp(1.7rem, 3.8vw, 2.6rem)', '1.3rem'][level - 1];
+        const size = ['clamp(2rem, 5vw, 3.6rem)', 'clamp(1.7rem, 3.8vw, 2.6rem)', '1.3rem'][level - 1];
         item = el('h' + level, {
           fontSize: size, lineHeight: level === 1 ? '1.08' : '1.2',
           margin: level === 1 ? '16px 0 24px' : '10px 0 18px',
-          fontWeight: '850', letterSpacing: '-.045em', overflowWrap: 'anywhere'
+          fontWeight: '650', letterSpacing: '-.045em', overflowWrap: 'anywhere'
         });
         inline(item, String(node.text || ''), p);
         break;

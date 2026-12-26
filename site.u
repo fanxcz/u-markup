@@ -1,0 +1,62 @@
+@app [title: "U Markup — Build beautiful interfaces", theme: dark-glass]
+  @hero
+    @badge "U MARKUP · OPEN SOURCE"
+    # The future of **markup** is simple.
+    Build expressive, beautiful interfaces with indentation, clean syntax, and **zero authored HTML**.
+    @row
+      @button [primary] "Explore the syntax" -> #syntax
+      @button [glass] "View on GitHub" -> https://github.com/fanxcz/u-markup
+  @section [id: "features"]
+    ## Everything you need. **Nothing you don't.**
+    A tiny language with a powerful design system built in.
+    @grid [cols: 3]
+      @card
+        @badge "01 / SYNTAX"
+        ### Indentation first
+        Two spaces express hierarchy. No closing tags, no visual noise.
+      @card
+        @badge "02 / VISUALS"
+        ### Design that ships
+        Responsive grids, glass cards, gradients, and two themes out of the box.
+      @card
+        @badge "03 / RUNTIME"
+        ### AST powered
+        Python compiles structured JSON, then JavaScript or Tkinter renders it.
+  @section [id: "compare"]
+    ## U vs. HTML vs. Markdown
+    Pick the right tool for your interface. U focuses on readable, themed layouts.
+    @grid [cols: 3]
+      @card
+        @badge "U .u"
+        ### Expressive
+        Indentation-based layouts, styled components and a portable AST.
+      @card
+        @badge "HTML"
+        ### Universal
+        Browser-native document semantics with extensive platform APIs.
+      @card
+        @badge "Markdown"
+        ### Minimal
+        Excellent for prose, but limited for custom application layouts.
+  @section [id: "syntax"]
+    ## Start in **seconds**
+    Save as `site.u`, compile using `python u_parser.py site.u`, then run the native desktop preview or web runtime.
+    @grid [cols: 2]
+      @card
+        @badge "SOURCE"
+        ### Write U
+        `@app [title: "Hello", theme: dark-glass]`
+        `  @hero`
+        `    # Hello world`
+        `    @button [primary] "Open" -> #features`
+      @card
+        @badge "OUTPUT"
+        ### Render anywhere
+        Clean `site.ast.json` drives the browser DOM and a pure Python desktop app. No templates or CSS files.
+  @section [id: "community"]
+    @card
+      ## Built for the **curious**
+      U is an experimental open-source markup project. Help shape the language, runtimes, and developer experience.
+      @button [primary] "Contribute on GitHub" -> https://github.com/fanxcz/u-markup
+  @footer
+    U Markup · MIT License · Made by **fanxcz** · 2026

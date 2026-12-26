@@ -206,7 +206,33 @@
     });
   }
 
-  global.URuntime = { render, load, palettes };
+  // Host-side state and action registry. No source evaluation.
+  function createHost(initial = {}, actions = {}) {
+    const state = new Map(Object.entries(initial));
+    const handlers = new Map(Object.entries(actions));
+    const listeners = new Set();
+    return Object.freeze({
+      get(name) { return state.get(name); },
+      set(name, value) {
+        if (!state.has(name)) throw new Error('Unknown state: ' + name);
+        if (Object.is(state.get(name), value)) return;
+        state.set(name, value);
+        for (const listener of [...listeners]) listener(name, value);
+      },
+      dispatch(name, payload) {
+        const handler = handlers.get(name);
+        if (typeof handler !== 'function') throw new Error('Unknown action: ' + name);
+        return handler(payload);
+      },
+      subscribe(listener) {
+        if (typeof listener !== 'function') throw new TypeError('Expected listener');
+        listeners.add(listener);
+        return () => listeners.delete(listener);
+      }
+    });
+  }
+
+  global.URuntime = { render, load, palettes, createHost };
   global.addEventListener('resize', responsive, { passive: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
